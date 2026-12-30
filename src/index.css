@@ -1,0 +1,381 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Unique Editorial Travel Palette: Soft Sage Eucalyptus + Warm Champagne + Deep Pine-Slate */
+  --color-brand-50: #f3f7f5;
+  --color-brand-100: #e3ede8;
+  --color-brand-200: #c8dcd2;
+  --color-brand-300: #a5c4b5;
+  --color-brand-400: #8eb8a6;
+  --color-brand-500: #7ea696;
+  --color-brand-600: #658f7e;
+  --color-brand-700: #4c7364;
+  --color-brand-800: #375549;
+  --color-brand-900: #243030;
+  --color-brand-950: #1b2424;
+  --color-accent-300: #eadec8;
+  --color-accent-400: #decab0;
+  --color-accent-500: #d4b895;
+  --color-accent-600: #bc9c74;
+  --color-tripster-slate: #243030;
+  --color-tripster-slate-dark: #1b2424;
+  --color-tripster-muted: #667372;
+  --color-tripster-green: #7ea696;
+  --color-tripster-border: #dfe4e1;
+  --font-sans: "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif;
+  --font-brand: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-fa);
+}
+
+html[lang="en"] body {
+  font-family: var(--font-en);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fcfcfb;
+  color: #243030;
+}
+
+.font-brand {
+  font-family: var(--font-brand) !important;
+}
+
+/* Tabular numerals for crisp alignment in prices, KPIs & tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elevated surface tokens */
+.surface-card {
+  background: #ffffff;
+  border: 1px solid #e4e9e6;
+  box-shadow: 0 1px 3px rgba(36, 48, 48, 0.04), 0 10px 26px -14px rgba(36, 48, 48, 0.1);
+}
+
+.glass-panel {
+  background: rgba(252, 252, 251, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(223, 228, 225, 0.8);
+}
+
+.glass-dark {
+  background: rgba(36, 48, 48, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 184, 149, 0.22);
+}
+
+.tripster-bar {
+  width: 56px;
+  height: 5px;
+  background: linear-gradient(90deg, #7ea696, #d4b895);
+  border-radius: 9999px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f6f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8d4ce;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7ea696;
+}
+
+/* Smooth keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.32s ease-out;
+}
+
+/* =====================================================================
+   DARK THEME — Cohesive Deep Pine-Slate & Soft Sage/Champagne Palette
+   ===================================================================== */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #111817;
+  color: #e6ede9;
+}
+
+.dark .surface-card {
+  background: #172120;
+  border-color: #2b3b38;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+}
+
+.dark .glass-panel {
+  background: rgba(23, 33, 32, 0.9);
+  border-color: rgba(43, 59, 56, 0.85);
+}
+
+/* Primary light canvases -> Deep Pine-Slate */
+.dark .bg-\[\#fcfcfb\],
+.dark .bg-\[\#f7f8f7\],
+.dark .bg-\[\#f7f8f9\],
+.dark .bg-slate-50,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80 {
+  background-color: #111817;
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/90 {
+  background-color: #172120;
+}
+
+.dark .bg-white\/75,
+.dark .bg-white\/70 {
+  background-color: rgba(23, 33, 32, 0.82);
+}
+
+.dark .bg-\[\#f3f6f4\],
+.dark .bg-\[\#f6f8f7\],
+.dark .bg-\[\#f8faf9\],
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80 {
+  background-color: #1f2d2a;
+}
+
+.dark .bg-\[\#eaeef0\],
+.dark .bg-\[\#eaeef0\]\/60,
+.dark .bg-\[\#e7efeb\],
+.dark .bg-\[\#dce7e1\],
+.dark .bg-slate-200 {
+  background-color: #253632;
+}
+
+/* Soft tinted icon/status boxes in dark mode */
+.dark .bg-brand-50,
+.dark .bg-brand-100 {
+  background-color: rgba(126, 166, 150, 0.2);
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(212, 184, 149, 0.16);
+}
+
+.dark .bg-sky-50 {
+  background-color: rgba(125, 179, 204, 0.16);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(110, 184, 152, 0.16);
+}
+
+.dark .bg-rose-50 {
+  background-color: rgba(224, 122, 134, 0.16);
+}
+
+.dark .bg-violet-50 {
+  background-color: rgba(167, 150, 214, 0.16);
+}
+
+.dark .hover\:bg-\[\#f3f6f4\]:hover,
+.dark .hover\:bg-\[\#f8faf9\]:hover,
+.dark .hover\:bg-\[\#e7efeb\]:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #2a3d39;
+}
+
+.dark .hover\:bg-white:hover {
+  background-color: #21302d;
+}
+
+/* Text colors */
+.dark .text-\[\#243030\],
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #e9f0ec;
+}
+
+.dark .text-\[\#495756\],
+.dark .text-\[\#52605f\],
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #bdccc5;
+}
+
+.dark .text-\[\#667372\],
+.dark .text-\[\#7c8887\],
+.dark .text-\[\#859190\],
+.dark .text-slate-500 {
+  color: #96aba2;
+}
+
+.dark .text-\[\#4c7364\],
+.dark .text-\[\#375549\],
+.dark .text-brand-700,
+.dark .text-brand-600 {
+  color: #a8cfc0;
+}
+
+.dark .text-amber-700,
+.dark .text-amber-800 {
+  color: #efd5a6;
+}
+
+.dark .text-sky-700 {
+  color: #a8d4ec;
+}
+
+.dark .text-rose-600,
+.dark .text-rose-700 {
+  color: #f2adb5;
+}
+
+.dark .hover\:text-\[\#243030\]:hover,
+.dark .hover\:text-slate-900:hover {
+  color: #ffffff;
+}
+
+/* Borders & Dividers */
+.dark .border-\[\#dfe4e1\],
+.dark .border-\[\#eaeef0\],
+.dark .border-\[\#e4e9e6\],
+.dark .border-\[\#e3eae6\],
+.dark .border-\[\#e6e8ea\],
+.dark .border-\[\#c8dcd2\],
+.dark .border-\[\#c8d4ce\],
+.dark .border-\[\#cbd5cf\],
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/70,
+.dark .border-slate-100,
+.dark .border-brand-100,
+.dark .border-brand-200,
+.dark .border-amber-100,
+.dark .border-sky-100 {
+  border-color: #314541;
+}
+
+.dark .divide-\[\#eaeef0\] > :not(:last-child),
+.dark .divide-slate-100 > :not(:last-child) {
+  border-color: #273834;
+}
+
+/* Elevate interactive dark-slate buttons & active tabs clearly above cards */
+.dark button.bg-\[\#243030\],
+.dark a.bg-\[\#243030\] {
+  background-color: #324a44;
+  border-color: #496961;
+  color: #f3f7f5;
+}
+
+.dark button.bg-\[\#243030\]:hover,
+.dark a.bg-\[\#243030\]:hover {
+  background-color: #7ea696;
+  border-color: #7ea696;
+  color: #111817;
+}
+
+/* Primary sage action buttons: stronger contrast text in dark mode */
+.dark .bg-\[\#7ea696\].text-white {
+  background-color: #7ea696;
+  color: #101716;
+  font-weight: 700;
+}
+
+.dark .bg-\[\#7ea696\].text-white:hover {
+  background-color: #93b8a9;
+}
+
+/* Soften harsh bright top accent line above footer in dark mode */
+.dark footer .h-1.bg-gradient-to-r {
+  opacity: 0.35;
+}
+
+/* Inputs, checkboxes, date picker icons */
+.dark input,
+.dark textarea {
+  color: #e9f0ec;
+  border-color: #374d48;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) opacity(0.85);
+  cursor: pointer;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #849990;
+}
+
+.dark .focus\:bg-white:focus {
+  background-color: #1c2826;
+}
+
+/* Dark Scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: #141c1b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2f423e;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #7ea696;
+}
